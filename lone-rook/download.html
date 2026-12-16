@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孤車求生 下載 · Lone Rook Download</title>
+<meta name="description" content="孤車求生：一枚車對上整盤象棋大軍。單機、免費，iPhone、iPad 與 Android。">
+<meta property="og:title" content="孤車求生 · Lone Rook">
+<meta property="og:description" content="一枚車對上整盤象棋大軍。One Rook vs. a Xiangqi army.">
+<meta property="og:image" content="https://james819724-alt.github.io/lone-rook/press/feature-zh-Hant.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap dl">
+  <nav class="langs" aria-label="Language">
+    <a href="#" data-lang="zh-Hant">繁體中文</a>
+    <a href="#" data-lang="zh-Hans">简体中文</a>
+    <a href="#" data-lang="en">English</a>
+  </nav>
+
+  <div class="hero">
+    <img src="press/icon-512.png" alt="" width="120" height="120">
+    <h1 data-t="name">孤車求生</h1>
+    <p class="tag" data-t="tag">一枚車，對上整盤象棋大軍</p>
+  </div>
+
+  <div class="stores" id="stores">
+    <a class="store" id="ios" href="https://apps.apple.com/app/id6841478697">
+      <span class="small" data-t="iosSmall">iPhone、iPad</span>
+      <span class="big" data-t="iosBig">在 App Store 下載</span>
+    </a>
+    <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.juicystudio.guche">
+      <span class="small" data-t="andSmall">Android</span>
+      <span class="big" data-t="andBig">在 Google Play 下載</span>
+    </a>
+    <div class="store soon" id="android-soon" hidden>
+      <span class="small" data-t="andSmall">Android</span>
+      <span class="big" data-t="andSoon">即將推出</span>
+    </div>
+  </div>
+
+  <ul class="points">
+    <li data-t="p1">走法和象棋一樣，但你只有一枚車：你走一步，電腦走一顆</li>
+    <li data-t="p2">過關斬將 50 戰、三方混戰、13 種技能</li>
+    <li data-t="p3">單機離線、不用登入、免費玩</li>
+    <li data-t="p4">字放大、平板都不跑版，長輩也能玩</li>
+  </ul>
+
+  <p class="meta" id="region" hidden data-t="region">Not available in the EU or UK yet.</p>
+
+  <footer>
+    <a href="press.html" data-t="press">新聞資料</a> ·
+    <a href="support.html" data-t="support">支援</a> ·
+    <a href="privacy.html" data-t="privacy">隱私權政策</a><br>
+    © 2026 Juicy Studio Games
+  </footer>
+</div>
+
+<script>
+// Google Play 正式上架後改成 true，Android 按鈕才會出現
+var PLAY_LIVE = false;
+// App Store 宣傳活動連結的 provider token（App Store Connect → 分析 → 取得行銷活動連結）；空白時只帶 ct
+var APPLE_PT = '';
+
+var T = {
+  'zh-Hant': {
+    title: '孤車求生 下載', name: '孤車求生', tag: '一枚車，對上整盤象棋大軍',
+    iosSmall: 'iPhone、iPad', iosBig: '在 App Store 下載',
+    andSmall: 'Android', andBig: '在 Google Play 下載', andSoon: '即將推出',
+    p1: '走法和象棋一樣，但你只有一枚車：你走一步，電腦走一顆',
+    p2: '過關斬將 50 戰、三方混戰、13 種技能',
+    p3: '單機離線、不用登入、免費玩',
+    p4: '字放大、平板都不跑版，長輩也能玩',
+    press: '新聞資料', support: '支援', privacy: '隱私權政策'
+  },
+  'zh-Hans': {
+    title: '孤车求生 下载', name: '孤车求生', tag: '一枚车，对上整盘象棋大军',
+    iosSmall: 'iPhone、iPad', iosBig: '在 App Store 下载',
+    andSmall: 'Android', andBig: '在 Google Play 下载', andSoon: '即将推出',
+    p1: '走法和象棋一样，但你只有一枚车：你走一步，电脑走一颗',
+    p2: '过关斩将 50 战、三方混战、13 种技能',
+    p3: '单机离线、不用登录、免费玩',
+    p4: '字体放大、平板都不错位，长辈也能玩',
+    press: '新闻资料', support: '支持', privacy: '隐私政策'
+  },
+  'en': {
+    title: 'Lone Rook Download', name: 'Lone Rook', tag: 'One Rook vs. a whole Xiangqi army',
+    iosSmall: 'iPhone, iPad', iosBig: 'Download on the App Store',
+    andSmall: 'Android', andBig: 'Get it on Google Play', andSoon: 'Coming soon',
+    p1: 'Pieces move like Xiangqi (Chinese chess), but you only have one Rook. You move once, the computer moves one piece.',
+    p2: '50-battle Campaign, 3-way Melee, 13 skills',
+    p3: 'Offline, no account needed, free to play',
+    p4: 'Works with large fonts and on tablets. Pieces can be shown as icons, no Chinese needed.',
+    region: 'Not available in the EU or UK yet.',
+    press: 'Press kit', support: 'Support', privacy: 'Privacy Policy'
+  }
+};
+
+function pickLang() {
+  var q = new URLSearchParams(location.search).get('lang');
+  if (T[q]) return q;
+  var langs = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; i < langs.length; i++) {
+    var l = (langs[i] || '').toLowerCase();
+    if (l.indexOf('zh') !== 0) continue;
+    if (/hans|-cn|-sg|-my/.test(l)) return 'zh-Hans';
+    return 'zh-Hant';
+  }
+  return 'en';
+}
+
+function setLang(lang) {
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach(function (el) {
+    var k = el.getAttribute('data-t');
+    if (t[k]) el.textContent = t[k];
+  });
+  document.getElementById('region').hidden = lang !== 'en';
+  document.querySelectorAll('.langs a').forEach(function (a) {
+    a.classList.toggle('on', a.getAttribute('data-lang') === lang);
+  });
+}
+
+// 來源：download.html?src=line → Apple ct=line、Google referrer=utm_source=line
+var src = (new URLSearchParams(location.search).get('src') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+var ios = document.getElementById('ios');
+var and = document.getElementById('android');
+if (src) {
+  ios.href += '?ct=' + src + (APPLE_PT ? '&pt=' + APPLE_PT + '&mt=8' : '');
+  and.href += '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=download_page');
+}
+if (!PLAY_LIVE) {
+  and.hidden = true;
+  document.getElementById('android-soon').hidden = false;
+}
+// Android 手機把 Google Play 排在上面
+if (/android/i.test(navigator.userAgent)) {
+  var box = document.getElementById('stores');
+  box.insertBefore(PLAY_LIVE ? and : document.getElementById('android-soon'), box.firstChild);
+}
+
+document.querySelectorAll('.langs a').forEach(function (a) {
+  a.addEventListener('click', function (e) { e.preventDefault(); setLang(a.getAttribute('data-lang')); });
+});
+setLang(pickLang());
+</script>
+</body>
+</html>

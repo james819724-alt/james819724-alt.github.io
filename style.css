@@ -30,3 +30,28 @@ a { color: var(--accent); }
 .langs a { text-decoration: none; color: var(--ink); border: 2px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 14px; }
 section.lang { border-top: 2px dashed var(--line); padding-top: 8px; margin-top: 32px; }
 footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+
+/* 下載頁 */
+[hidden] { display: none !important; }
+.langs a.on { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.dl { max-width: 480px; text-align: center; }
+.dl .langs { justify-content: center; }
+.hero img { width: 120px; height: 120px; border-radius: 28px; border: 3px solid var(--ink); margin-top: 16px; }
+.hero h1 { font-size: 34px; margin: 12px 0 0; }
+.hero .tag { font-size: 18px; font-weight: 700; color: var(--muted); margin: 4px 0 24px; }
+.stores { display: flex; flex-direction: column; gap: 12px; }
+.store { display: block; text-decoration: none; background: var(--ink); color: var(--card); border-radius: 16px; padding: 12px 16px; min-height: 64px; }
+.store .small { display: block; font-size: 13px; opacity: .85; }
+.store .big { display: block; font-size: 20px; font-weight: 800; }
+.store.soon { background: var(--card); color: var(--muted); border: 2px dashed var(--line); }
+.points { text-align: left; margin: 28px 0 8px; padding-left: 22px; }
+.points li { margin: 8px 0; }
+
+/* 新聞資料頁 */
+.facts { width: 100%; border-collapse: collapse; }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.facts th { width: 30%; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.shots a { display: block; text-decoration: none; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.shots img { width: 100%; height: auto; border-radius: 12px; border: 2px solid var(--line); display: block; margin-bottom: 4px; }
+.assets img { max-width: 100%; height: auto; border-radius: 12px; border: 2px solid var(--line); }
