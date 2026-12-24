@@ -17,6 +17,7 @@
     <a href="#" data-lang="zh-Hant">繁體中文</a>
     <a href="#" data-lang="zh-Hans">简体中文</a>
     <a href="#" data-lang="en">English</a>
+    <a href="#" data-lang="vi">Tiếng Việt</a>
   </nav>
 
   <div class="hero">
@@ -94,6 +95,17 @@ var T = {
     p4: 'Works with large fonts and on tablets. Pieces can be shown as icons, no Chinese needed.',
     region: 'Not available in the EU or UK yet.',
     press: 'Press kit', support: 'Support', privacy: 'Privacy Policy'
+  },
+  'vi': {
+    title: 'Lone Rook – Tải game', name: 'Lone Rook', tag: 'Một quân Xe đấu cả đạo quân cờ tướng',
+    iosSmall: 'iPhone, iPad', iosBig: 'Tải trên App Store',
+    andSmall: 'Android', andBig: 'Tải trên Google Play', andSoon: 'Sắp ra mắt',
+    p1: 'Quân cờ đi đúng như cờ tướng, nhưng bạn chỉ có một quân Xe: bạn đi một nước, máy đi một quân',
+    p2: 'Vượt ải 200 trận, Hỗn chiến ba phe, 15 kỹ năng, 80 thành tựu',
+    p3: 'Chơi offline, không cần đăng nhập, miễn phí',
+    p4: 'Chữ lớn, máy tính bảng đều hiển thị đẹp; quân cờ có thể hiện bằng biểu tượng',
+    region: 'Chưa phát hành tại EU và Vương quốc Anh.',
+    press: 'Tư liệu báo chí', support: 'Hỗ trợ', privacy: 'Chính sách quyền riêng tư'
   }
 };
 
@@ -103,6 +115,7 @@ function pickLang() {
   var langs = navigator.languages || [navigator.language || 'en'];
   for (var i = 0; i < langs.length; i++) {
     var l = (langs[i] || '').toLowerCase();
+    if (l.indexOf('vi') === 0) return 'vi';
     if (l.indexOf('zh') !== 0) continue;
     if (/hans|-cn|-sg|-my/.test(l)) return 'zh-Hans';
     return 'zh-Hant';
@@ -118,7 +131,7 @@ function setLang(lang) {
     var k = el.getAttribute('data-t');
     if (t[k]) el.textContent = t[k];
   });
-  document.getElementById('region').hidden = lang !== 'en';
+  document.getElementById('region').hidden = lang !== 'en' && lang !== 'vi';
   document.querySelectorAll('.langs a').forEach(function (a) {
     a.classList.toggle('on', a.getAttribute('data-lang') === lang);
   });
